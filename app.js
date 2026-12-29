@@ -92,6 +92,10 @@ const picture=(id,v)=>v===3?elasticUI(id):v===2?plotUI(id):fig(id,v===1)
 function diagram(i,v){
  return `<div class="stage"><div class="between"><div class="switch">${['题图',i[0]==='7'?'旋向标记':i.startsWith('III-')?'参考图':i==='II-2'||i==='II-7'?'分析图':'受力图',...(plots[i]?['内力图']:[]),...(isBig(i)?['挠曲线']:[])].map((s,k)=>btn('view'+k,s,v===k?'on':'')).join('')}</div>${btn('zoom',ico('zoom'),'','放大图形')}</div><div id="art">${picture(i,v)}</div></div>`
 }
+function testThreeBar(quiz=false){
+ const theory='判断 10 题 × 2 分',calc='计算 2 题 × 15 分'
+ return '<div class="paper-score"><b>满分 50 分</b>'+(quiz?theory:link('t/20',theory))+'<span>＋</span>'+(quiz?link('e/III-1',calc):calc)+'</div>'
+}
 function problem(i){
  const p=all[i],big=isBig(i),q=mode==='q',arr=getSeries(),index=arr.indexOf(i)
  const group=q?chapters.find(v=>v[2].includes(groupId(i))):examGroups.find(v=>v[2].includes(i))
@@ -99,19 +103,19 @@ function problem(i){
  const partsNav=big?`<div class="parts">${mains.map((k,n)=>link('q/'+k,`<span>(${k.at(-1)})</span>${parts[n]}${mastered(k)?ico('check',14):''}`,i===k?'on':'')).join('')}</div>`:''
  const headNo=q?groupId(i):'第 '+num(i)+' 题'
  return head(kicker,btn('mark',markLabel(),'mark'))+
- `<h1><span>${headNo}</span>${p.title}</h1>${partsNav}
+ `<h1><span>${headNo}</span>${p.title}</h1>${partsNav}${p.page==='三'?testThreeBar():''}
  <p class="question">${math(p.question)}</p>${diagram(i,view)}
  <div class="actions">${btn('solution',ico('book')+'展开解析'+ico('down',15),'primary')}${btn('hint',ico('light')+'提示')}${btn('note',ico('pen')+'笔记')}${btn('done',doneLabel(),'done')}</div>
  <div id="hint" hidden>${math(p.hint)}</div>
  <div id="note" hidden><label for="draft">本题笔记 · 仅在本机保存</label><textarea id="draft" rows="4" placeholder="记录容易出错的步骤或下次想重做的部分"></textarea></div>
  <div id="solution" hidden></div>${seq(arr,index,k=>mode+'/'+k)}
- ${!q?link('t/'+({'一':0,'二':10,'三':20}[p.page]),'练习本卷选择与判断 '+ico('next',15),'related'):''}`
+ ${!q?link('t/'+({'一':0,'二':10,'三':20}[p.page]),(p.page==='三'?'练习本卷判断题 ':'练习本卷选择与判断 ')+ico('next',15),'related'):''}`
 }
 function markLabel(){return ico('save')+(data.marks.includes(id)?'已加入复练':'加入复练')}
 function doneLabel(){return ico('ok')+(mastered(id)?'已掌握':'标为掌握')}
 function quiz(i){
  const b=tests[i],answer=data.answers[i],answered=answer!=null,group=setNum(i)
- return head((group===3?'补充自测':'随堂测试（'+'一二三'[group]+'）')+'<em></em>'+sets[group])+`<h1>第 ${i%10+1} 题</h1><p class="question">${b.q}</p>
+ return head((group===3?'补充自测':'随堂测试（'+'一二三'[group]+'）')+'<em></em>'+sets[group])+`<h1>第 ${i%10+1} 题</h1>${group===2?testThreeBar(true):''}<p class="question">${b.q}</p>
  <div class="answers">${b.options.map((s,k)=>btn('opt'+k,`<b>${'ABCD'[k]}</b><span>${s}</span>`+(answered?k===b.a?ico('ok'):k===answer?ico('close'):'':''),answered?k===b.a?'correct':k===answer?'incorrect':'':'')).join('')}</div>
  ${answered?`<div class="feedback ${answer===b.a?'':'wrong'}"><b>${answer===b.a?'答对了':'正确选项为 '+'ABCD'[b.a]}</b><p>${b.why}</p>${btn('again','再答一次')}</div>`:''}
  ${seq(tests.map(t=>t.i),i,k=>'t/'+k)}
@@ -154,7 +158,7 @@ function flag(key){
  save();uiTop();aside()
 }
 function sectionPrint(type){
- const question=(p)=>`<section><h2>${title(p.id)}</h2><p>${math(p.question)}</p>${fig(p.id,false)}
+ const question=(p)=>`<section><h2>${title(p.id)}</h2>${p.page==='三'?testThreeBar():''}<p>${math(p.question)}</p>${fig(p.id,false)}
  ${plots[p.id]?chart(p.id)+(plots[p.id].note?`<small>${plots[p.id].note}</small>`:''):fig(p.id,true)}${steps(p.steps)}</section>`
  return type==='q'||type==='e'?(type==='q'?ids:examIds).map(k=>question(all[k])).join(''):
  type==='l'?lessons.map(l=>`<section><h2>${l.name} · ${l.title}</h2>${steps(l.steps)}</section>`).join(''):

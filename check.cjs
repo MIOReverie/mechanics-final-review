@@ -13,6 +13,22 @@ function validate(){
  assert.equal(ids.length,12)
  assert.equal(examIds.length,21)
  assert.equal(tests.length,36)
+ const third=tests.slice(20,30)
+ assert.ok(third.every(t=>t.options.join('')==='对错'))
+ assert.equal(third.length*2+examIds.filter(k=>exams[k].page==='三').length*15,50)
+ const beam5=plots['II-5'],[shear5,moment5]=beam5.rows
+ const V=(x,d=1)=>valueAt(x,beam5,shear5,d),M=(x,d=1)=>valueAt(x,beam5,moment5,d)
+ const ra=V(1)-V(1,-1),rb=-V(4,-1)
+ near(ra+rb,6+10*2)
+ near(6+5+3*rb-20*2,0)
+ near(V(2),V(2,-1))
+ near(M(1),-6)
+ near(M(2,-1),13/3)
+ near(M(2),-2/3)
+ near(M(2)-M(2,-1),-5)
+ near(V(2+31/30),0)
+ near(M(2+31/30),841/180)
+ near(M(4,-1),0)
  for (const t of tests) assert.ok(t.options[t.a]&&t.q&&t.why)
  for (const i of [...ids,...examIds]){
   for (const v of [0,1]){
