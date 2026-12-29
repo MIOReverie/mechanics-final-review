@@ -25,7 +25,7 @@ function fbd(id,f){
  if(id==='F-3'){
   const b=f?246:300,d=f?350:300
   s=path(`M98 202V89H${b}M${d} 89H502V202`,ink,6)+dot(b,89)+arrow(181,29,181,85)+label(198,34,'F',blue)+label(74,208,'A')+label(522,208,'D')+label(b,72,'B')
-  s+=f?hinge(98,202)+dot(d,89)+line(d,89,502,202,muted,1,'4 4')+arrow(b,89,b-64,41,teal)+arrow(d,89,414,137,teal)+arrow(502,202,438,154,teal)+label(304,37,'B',teal):support(98,202)+support(502,202)
+  s+=f?hinge(98,202)+dot(d,89)+line(d,89,502,202,muted,1,'4 4')+arrow(b,89,b-49,52.6,teal)+arrow(d,89,402,128,teal)+arrow(502,202,450,163,teal)+label(d,72,'B',teal):support(98,202)+support(502,202)
  }
  if(id==='F-4'){
   s=dot(295,129,91,'var(--soft)')+dot(295,129,2,ink)+arrow(295,129,295,194)+label(319,200,'W',blue)+arrow(295,129,427,37)+label(449,41,'F',blue)+label(274,122,'O')+label(388,194,'A')

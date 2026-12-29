@@ -54,7 +54,7 @@ const getSeries=()=>mode==='q'?ids:examIds
 const num=i=>exams[i]?i.split('-')[1]:isBig(i)?`8-15 (${i.at(-1)})`:i
 const title=i=>`${exams[i]?'测试（'+exams[i].page+'） · '+(i.startsWith('F')?'受力图 ':'计算 '):''}${num(i)}　${isBig(i)?parts[mains.indexOf(i)]:all[i].name}`
 const seq=(arr,index,fn,label='下一题')=>`<div class="seq">${index?link(fn(arr[index-1]),ico('back',15)+'上一'+label.at(-1)):''}<span>${arr===ids?'分题 ':''}${index+1} / ${arr.length}</span>${link(fn(arr[(index+1)%arr.length]),(index===arr.length-1?'回到开头':label)+ico('next',15))}</div>`
-const doneTick=i=>mastered(i)?`<i class="tick">${ico('check',13)}</i>`:data.marks.includes(i)?ico('save',15):'<i class="tick wait"></i>'
+const doneTick=i=>mastered(i)?`<i class="tick">${ico('check',13)}</i>`:(data.marks.includes(i)||(i==='8-15'&&mains.some(k=>data.marks.includes(k))))?ico('save',15):'<i class="tick wait"></i>'
 let mode,id,view=0
 function uiTop(){
  document.body.classList.toggle('dark',!!data.dark)
@@ -176,7 +176,9 @@ function toggleSolution(b){
  b.innerHTML=ico('book')+(s.hidden?'展开解析':'收起解析')+ico(s.hidden?'down':'up',15)
  b.setAttribute('aria-expanded',!s.hidden)
  if(!s.hidden){
-  s.innerHTML=(plots[id]?`<h3>内力图</h3>${chart(id)}<small>${plots[id].note||'横轴 x 表示截面位置。'}</small>`:`<h3>${id.startsWith('III-')?'参考图':'分析图'}</h3>${fig(id,true)}`)+steps(all[id].steps)
+  const analysisFig=(plots[id]?`<h3>内力图</h3>${chart(id)}<small>${plots[id].note||'横轴 x 表示截面位置。'}</small>`:`<h3>${id.startsWith('III-')?'参考图':'分析图'}</h3>${fig(id,true)}`)
+  const body=steps(all[id].steps)
+  s.innerHTML=isBig(id)?body+analysisFig:analysisFig+body
   b.closest('.actions').scrollIntoView({block:'start'})
  }
 }

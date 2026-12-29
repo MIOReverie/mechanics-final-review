@@ -238,4 +238,4 @@ const exams=Object.fromEntries(paperText.split('\n%%\n').map(s=>{
  return [id,{id,page,name,title,hint,question,steps}]
 }))
 const examIds=Object.keys(exams)
-const examGroups=[['01','受力分析',examIds.slice(0,6)],['01','静力学计算',examIds.slice(6,11)],['02','材料力学',examIds.slice(11,19)],['03','应力与稳定',examIds.slice(19)]]
+const examGroups=[['01','受力分析','F-'],['01','静力学计算','I-'],['02','材料力学','II-'],['03','应力与稳定','III-']].map(([n,name,prefix])=>[n,name,examIds.filter(k=>k.startsWith(prefix))])
